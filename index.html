@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aura-Sys — Real-time 3D Linux system telemetry visualizer. Watch your CPU, RAM, disk and network come alive with Shannon entropy heatmaps, ghost trails, and live /proc data." />
+  <title>Aura-Sys — 3D Linux Hardware Telemetry</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Import map: resolves bare "three" specifier used by Three.js add-ons -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+<!-- Loading overlay -->
+<div id="loading">
+  <div class="loading-logo">Aura-Sys</div>
+  <div class="loading-sub">Linux Hardware Telemetry • 3D Visualizer</div>
+  <div class="loading-bar-outer"><div class="loading-bar"></div></div>
+</div>
+
+<div id="boot-error"></div>
+<canvas id="canvas"></canvas>
+
+<div id="hud">
+
+  <!-- Top bar -->
+  <div id="topbar" class="glass">
+    <div>
+      <div class="logo">⬡ Aura-Sys</div>
+      <div class="logo-sub">Linux Telemetry Visualizer</div>
+    </div>
+
+    <div class="stat-pill">
+      <span class="stat-label">Frames</span>
+      <span class="stat-value" id="frame-count">0</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-label">Errors</span>
+      <span class="stat-value err" id="error-count">0</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-label">Render</span>
+      <span class="stat-value fps" id="fps">– FPS</span>
+    </div>
+
+    <!-- Live / Sim indicator badge -->
+    <div id="live-indicator" class="live-badge live-sim">◉ SIMULATOR</div>
+
+    <!-- Machine info (populated by hello message) -->
+    <div id="machine-info" class="machine-info">localhost • – cores • – GB</div>
+  </div>
+
+  <!-- Left control panel -->
+  <div id="controls" class="glass">
+    <div class="panel-title">Controls</div>
+
+    <!-- Live data source toggle -->
+    <button id="btn-live" class="hud-btn live-btn" title="Toggle live /proc data via sys_bridge.py">
+      📡 Live System
+    </button>
+
+    <div class="ctrl-divider"></div>
+
+    <button id="btn-ghost"    class="hud-btn active" title="Ghost packet trails">👻 Ghost Trails</button>
+    <button id="btn-entropy"  class="hud-btn"        title="Shannon entropy heatmap">🧠 Entropy Map</button>
+    <button id="btn-influence"class="hud-btn"        title="Dependency graph">🕸 Dep Graph</button>
+    <button id="btn-audio"    class="hud-btn"        title="Procedural audio">🔊 Audio</button>
+
+    <div class="ctrl-divider"></div>
+
+    <button id="btn-error-storm" class="hud-btn danger" title="Inject fault storm">⚡ Fault Storm</button>
+    <button id="btn-pause"       class="hud-btn"        title="Pause simulation">⏸ Pause</button>
+    <button id="btn-reset-cam"   class="hud-btn"        title="Reset camera">📷 Reset Cam</button>
+
+    <div class="ctrl-divider"></div>
+
+    <!-- DBC upload -->
+    <label class="dbc-upload-label" title="Upload a custom .json DBC file">
+      📂 Load DBC
+      <input id="dbc-upload" type="file" accept=".json" />
+    </label>
+
+    <div class="ctrl-divider"></div>
+
+    <div class="speed-control">
+      <div class="speed-row">
+        <label for="speed-slider">Sim Speed</label>
+        <span id="speed-label">1.0×</span>
+      </div>
+      <input id="speed-slider" type="range" min="0.1" max="10" step="0.1" value="1.0" />
+    </div>
+  </div>
+
+  <!-- Right: bus load panel (system buses) -->
+  <div id="bus-load" class="glass">
+    <div class="panel-title">Bus Load</div>
+
+    <div class="bus-row">
+      <div class="bus-dot" style="background:#FF6B35;box-shadow:0 0 6px #FF6B35"></div>
+      <span class="bus-name" style="color:#FF6B35">PCIe</span>
+      <div class="bus-bar-outer"><div class="bus-bar" id="load-pcie" style="background:#FF6B35"></div></div>
+    </div>
+    <div class="bus-row">
+      <div class="bus-dot" style="background:#00E5FF;box-shadow:0 0 6px #00E5FF"></div>
+      <span class="bus-name" style="color:#00E5FF">DDR RAM</span>
+      <div class="bus-bar-outer"><div class="bus-bar" id="load-ddr" style="background:#00E5FF"></div></div>
+    </div>
+    <div class="bus-row">
+      <div class="bus-dot" style="background:#39FF14;box-shadow:0 0 6px #39FF14"></div>
+      <span class="bus-name" style="color:#39FF14">Network</span>
+      <div class="bus-bar-outer"><div class="bus-bar" id="load-net" style="background:#39FF14"></div></div>
+    </div>
+    <div class="bus-row">
+      <div class="bus-dot" style="background:#BF5FFF;box-shadow:0 0 6px #BF5FFF"></div>
+      <span class="bus-name" style="color:#BF5FFF">SATA</span>
+      <div class="bus-bar-outer"><div class="bus-bar" id="load-sata" style="background:#BF5FFF"></div></div>
+    </div>
+    <div class="bus-row">
+      <div class="bus-dot" style="background:#FFD700;box-shadow:0 0 6px #FFD700"></div>
+      <span class="bus-name" style="color:#FFD700">System</span>
+      <div class="bus-bar-outer"><div class="bus-bar" id="load-sys" style="background:#FFD700"></div></div>
+    </div>
+  </div>
+
+  <!-- Node detail / metrics panel (shown on click) -->
+  <div id="node-panel" class="glass">
+    <div class="node-header">
+      <div>
+        <div id="node-title">Component</div>
+        <div class="node-meta">
+          <span class="node-tag" id="node-canid">—</span>
+          <span class="node-tag" id="node-bus">—</span>
+          <span class="node-tag" id="node-freq">—</span>
+        </div>
+      </div>
+    </div>
+    <div id="node-desc" class="node-desc"></div>
+    <div class="entropy-gauge">
+      <div class="entropy-header">
+        <span>Data Entropy</span>
+        <span id="entropy-val">0%</span>
+      </div>
+      <div class="entropy-bar-outer"><div id="entropy-bar"></div></div>
+    </div>
+    <div id="signal-list"></div>
+  </div>
+
+  <!-- Waveform oscilloscope (bottom right) -->
+  <div id="wave-panel" class="glass">
+    <div class="panel-title">Bus Load Oscilloscope</div>
+    <canvas id="wave-canvas"></canvas>
+    <div class="wave-legend">
+      <span class="wave-legend-item"><span class="wave-legend-dot" style="background:#FF6B35"></span>PCIe</span>
+      <span class="wave-legend-item"><span class="wave-legend-dot" style="background:#00E5FF"></span>DDR</span>
+      <span class="wave-legend-item"><span class="wave-legend-dot" style="background:#39FF14"></span>Net</span>
+    </div>
+  </div>
+
+  <!-- Frame log (bottom left) -->
+  <div id="frame-log-panel" class="glass">
+    <div class="panel-title">Event Log</div>
+    <div id="frame-log"></div>
+  </div>
+
+  <!-- Time Machine scrubber (bottom center) -->
+  <div id="time-machine" class="glass">
+    <div class="tm-header">
+      <span class="tm-title">⏮ History — last 60s</span>
+      <span id="time-scrub-label">LIVE</span>
+    </div>
+    <input id="time-scrubber" type="range" min="0" max="100" value="100" />
+    <div class="tm-ticks">
+      <span class="tm-tick">−60s</span>
+      <span class="tm-tick">−45s</span>
+      <span class="tm-tick">−30s</span>
+      <span class="tm-tick">−15s</span>
+      <span class="tm-tick">LIVE</span>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="notifications"></div>
+
+</div>
+
+<script type="module">
+  const loadingEl = document.getElementById('loading');
+  window.addEventListener('aura-sys-ready', () => {
+    loadingEl.classList.add('hidden');
+    setTimeout(() => loadingEl.remove(), 900);
+  });
+  setTimeout(() => loadingEl?.classList.add('hidden'), 3500);
+</script>
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
