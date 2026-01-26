@@ -1,0 +1,80 @@
+{
+  "0x0C8": {
+    "name": "Engine_Status",
+    "node": "engine",
+    "signals": [
+      { "name": "Engine_RPM",    "startByte": 0, "length": 2, "factor": 0.25,  "offset": 0,    "unit": "RPM",  "min": 0,    "max": 8000 },
+      { "name": "Throttle_Pct",  "startByte": 2, "length": 1, "factor": 0.392, "offset": 0,    "unit": "%",    "min": 0,    "max": 100 },
+      { "name": "Engine_Load",   "startByte": 3, "length": 1, "factor": 0.392, "offset": 0,    "unit": "%",    "min": 0,    "max": 100 },
+      { "name": "Coolant_Temp",  "startByte": 4, "length": 1, "factor": 0.75,  "offset": -40,  "unit": "°C",   "min": -40,  "max": 150  }
+    ]
+  },
+  "0x1A0": {
+    "name": "TCU_Status",
+    "node": "tcu",
+    "signals": [
+      { "name": "Gear_Position", "startByte": 0, "length": 1, "factor": 1,     "offset": 0,    "unit": "",     "min": 0,    "max": 8    },
+      { "name": "Torque_Req",    "startByte": 1, "length": 2, "factor": 0.1,   "offset": 0,    "unit": "Nm",   "min": 0,    "max": 500  },
+      { "name": "Shift_Mode",    "startByte": 3, "length": 1, "factor": 1,     "offset": 0,    "unit": "",     "min": 0,    "max": 3    }
+    ]
+  },
+  "0x1B4": {
+    "name": "ABS_WheelSpeed",
+    "node": "abs",
+    "signals": [
+      { "name": "WheelSpeed_FL", "startByte": 0, "length": 2, "factor": 0.01,  "offset": 0,    "unit": "km/h", "min": 0,    "max": 300  },
+      { "name": "WheelSpeed_FR", "startByte": 2, "length": 2, "factor": 0.01,  "offset": 0,    "unit": "km/h", "min": 0,    "max": 300  },
+      { "name": "WheelSpeed_RL", "startByte": 4, "length": 2, "factor": 0.01,  "offset": 0,    "unit": "km/h", "min": 0,    "max": 300  },
+      { "name": "WheelSpeed_RR", "startByte": 6, "length": 2, "factor": 0.01,  "offset": 0,    "unit": "km/h", "min": 0,    "max": 300  }
+    ]
+  },
+  "0x025": {
+    "name": "Steering_Data",
+    "node": "steering",
+    "signals": [
+      { "name": "Steering_Angle",    "startByte": 0, "length": 2, "factor": 0.1,  "offset": -720, "unit": "°",    "min": -720, "max": 720  },
+      { "name": "Angular_Velocity",  "startByte": 2, "length": 2, "factor": 0.1,  "offset": 0,    "unit": "°/s",  "min": 0,    "max": 1000 }
+    ]
+  },
+  "0x050": {
+    "name": "Airbag_Status",
+    "node": "airbag",
+    "signals": [
+      { "name": "System_OK",     "startByte": 0, "length": 1, "factor": 1,     "offset": 0,    "unit": "",     "min": 0,    "max": 1    },
+      { "name": "Fault_Code",    "startByte": 1, "length": 2, "factor": 1,     "offset": 0,    "unit": "",     "min": 0,    "max": 65535 }
+    ]
+  },
+  "0x040": {
+    "name": "BCM_Status",
+    "node": "bcm",
+    "signals": [
+      { "name": "DoorLocks",     "startByte": 0, "length": 1, "factor": 1,     "offset": 0,    "unit": "",     "min": 0,    "max": 15   },
+      { "name": "WinPos_FL",     "startByte": 1, "length": 1, "factor": 0.392, "offset": 0,    "unit": "%",    "min": 0,    "max": 100  },
+      { "name": "Headlights",    "startByte": 2, "length": 1, "factor": 1,     "offset": 0,    "unit": "",     "min": 0,    "max": 2    },
+      { "name": "Interior_Temp", "startByte": 3, "length": 1, "factor": 0.5,   "offset": -40,  "unit": "°C",   "min": -40,  "max": 85   }
+    ]
+  },
+  "0x3B0": {
+    "name": "IVI_Status",
+    "node": "infotainment",
+    "signals": [
+      { "name": "Audio_Volume",  "startByte": 0, "length": 1, "factor": 1,     "offset": 0,    "unit": "",     "min": 0,    "max": 100  },
+      { "name": "Media_State",   "startByte": 1, "length": 1, "factor": 1,     "offset": 0,    "unit": "",     "min": 0,    "max": 3    }
+    ]
+  },
+  "0x408": {
+    "name": "ADAS_Vision",
+    "node": "adas",
+    "signals": [
+      { "name": "Lane_Offset",   "startByte": 0, "length": 2, "factor": 0.001, "offset": -20,  "unit": "m",    "min": -20,  "max": 20   },
+      { "name": "Obj_Distance",  "startByte": 2, "length": 2, "factor": 0.01,  "offset": 0,    "unit": "m",    "min": 0,    "max": 200  },
+      { "name": "LDW_Warning",   "startByte": 4, "length": 1, "factor": 1,     "offset": 0,    "unit": "",     "min": 0,    "max": 1    }
+    ]
+  },
+  "0x270": { "name": "Door_FL", "node": "doorFL", "signals": [{ "name": "Door_Open", "startByte": 0, "length": 1, "factor": 1, "offset": 0, "unit": "", "min": 0, "max": 1 }] },
+  "0x271": { "name": "Door_FR", "node": "doorFR", "signals": [{ "name": "Door_Open", "startByte": 0, "length": 1, "factor": 1, "offset": 0, "unit": "", "min": 0, "max": 1 }] },
+  "0x272": { "name": "Door_RL", "node": "doorRL", "signals": [{ "name": "Door_Open", "startByte": 0, "length": 1, "factor": 1, "offset": 0, "unit": "", "min": 0, "max": 1 }] },
+  "0x273": { "name": "Door_RR", "node": "doorRR", "signals": [{ "name": "Door_Open", "startByte": 0, "length": 1, "factor": 1, "offset": 0, "unit": "", "min": 0, "max": 1 }] },
+  "0x7DF": { "name": "OBD_Request", "node": "obd",  "signals": [{ "name": "PID",        "startByte": 2, "length": 1, "factor": 1, "offset": 0, "unit": "", "min": 0, "max": 255 }] },
+  "0x126": { "name": "GW_Routing",  "node": "gateway","signals": [{ "name": "Route_Mask",  "startByte": 0, "length": 2, "factor": 1, "offset": 0, "unit": "", "min": 0, "max": 65535 }] }
+}
