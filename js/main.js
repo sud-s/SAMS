@@ -290,9 +290,15 @@ function setupPostProcessing() {
 
 function setupControls() {
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = 0.06;
-  controls.minDistance = 3; controls.maxDistance = 40;
-  controls.maxPolarAngle = Math.PI * 0.78;
+  controls.enableDamping    = true;
+  controls.dampingFactor    = 0.06;
+  controls.minDistance      = 3;
+  controls.maxDistance      = 40;
+  controls.minPolarAngle    = 0;              // can look straight down from above
+  controls.maxPolarAngle    = Math.PI;        // can look straight up from below
+  controls.enablePan        = true;           // allow panning in all directions
+  controls.panSpeed         = 0.8;
+  controls.screenSpacePanning = true;         // pan moves up/down in screen space (not floor-locked)
   controls.target.set(0, 0, 0);
 }
 
@@ -303,6 +309,7 @@ function setupLabelRenderer() {
   labelRenderer.domElement.style.top      = '0';
   labelRenderer.domElement.style.left     = '0';
   labelRenderer.domElement.style.pointerEvents = 'none';
+  labelRenderer.domElement.style.zIndex   = '5';  // below HUD panels (z-index: 100)
   document.body.appendChild(labelRenderer.domElement);
 }
 

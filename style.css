@@ -88,6 +88,43 @@ body { font-family: var(--font-ui); color: var(--text-primary); }
   background-clip: text;
 }
 
+/* ── SVG logo ───────────────────────────────────────────────────────────────── */
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.logo-img {
+  height: 36px;
+  width: auto;
+  /* Tint the white SVG with the site's cyan→violet gradient.
+     We use a CSS filter chain: recolor to cyan base, then let the
+     drop-shadow add the violet glow. For a true gradient tint we
+     overlay a gradient via a pseudo-element mask. */
+  filter:
+    brightness(0)                        /* make it solid black first */
+    invert(1)                            /* flip to white */
+    sepia(1)                             /* push toward warm */
+    saturate(6)                          /* max saturation */
+    hue-rotate(165deg)                   /* land on cyan ~#00E5FF */
+    drop-shadow(0 0 6px rgba(0,229,255,0.7))
+    drop-shadow(0 0 14px rgba(191,95,255,0.4));
+  transition: filter 0.3s ease;
+}
+
+.logo-img:hover {
+  filter:
+    brightness(0)
+    invert(1)
+    sepia(1)
+    saturate(8)
+    hue-rotate(165deg)
+    drop-shadow(0 0 10px rgba(0,229,255,0.9))
+    drop-shadow(0 0 22px rgba(191,95,255,0.6));
+}
+
 #topbar .logo-sub {
   font-size: 11px;
   font-weight: 400;
@@ -478,6 +515,7 @@ input[type=range]::-webkit-slider-thumb {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 100;
 }
 
 #node-panel.visible {
@@ -735,6 +773,20 @@ input[type=range]::-webkit-slider-thumb {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: pulse-logo 2s ease-in-out infinite;
+}
+
+.loading-logo-img {
+  height: 90px;
+  width: auto;
+  filter:
+    brightness(0)
+    invert(1)
+    sepia(1)
+    saturate(6)
+    hue-rotate(165deg)
+    drop-shadow(0 0 12px rgba(0,229,255,0.8))
+    drop-shadow(0 0 28px rgba(191,95,255,0.5));
   animation: pulse-logo 2s ease-in-out infinite;
 }
 
