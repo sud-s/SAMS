@@ -3,9 +3,6 @@
 
   <h1>Aura-Sys</h1>
   <p><strong>3D Linux Hardware Telemetry Visualizer</strong></p>
-  <p>Watch your machine's nervous system in real time — CPU cores, RAM, NVMe, GPU and network rendered as a living 3D neural map, driven directly from the Linux kernel's <code>/proc</code> filesystem.</p>
-
-  <video src="aura.webm" autoplay loop muted playsinline width="100%"></video>
 
   <br/>
 
@@ -23,6 +20,12 @@
 Aura-Sys maps your Linux PC's hardware as interconnected nodes in a 3D scene. Every node represents a real subsystem — a CPU core, a RAM channel, your NVMe drive, your network card — and every edge is a real bus (PCIe, DDR, SATA, Network, System). Packet trails, bloom shaders, and Shannon entropy heatmaps turn raw `/proc` numbers into something you can actually *feel*.
 
 No Electron. No npm install. No build step. Just a Python HTTP server and a browser.
+
+---
+
+## 📽️ Demo
+
+![Aura-Sys Demo](aura.gif)
 
 ---
 
